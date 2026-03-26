@@ -21,6 +21,7 @@ wins = [
     (1, 5, 9), (3, 5, 7)
 ]
 
+
 # Positioning Function
 def positions(place):
     if position == place:
@@ -33,6 +34,8 @@ def positions(place):
     else:
         return positions_dict[place]
 
+
+# Play Again Function
 def play_again():
     global game_on, positions_dict
     choice = str(input("\nPlay Again or Exit (y/n): ")).lower()
@@ -45,6 +48,7 @@ def play_again():
         print("Invalid Enter 'y'/'yes' to play again or 'n'/'no' to exit")
         return play_again()
     return game_on
+
 
 # Winner Function
 def winner():
@@ -71,6 +75,7 @@ def winner():
         restart = play_again()
         return restart
 
+
 # Setting PLayer Choice (X or O)
 while True:
     first_player = input("Choose to Play with X or O: ").lower()
@@ -87,7 +92,6 @@ if first_player == "x":
 elif first_player == "o":
     player_one = "o"
     player_two = "x"
-
 
 # Main Game while loop
 while game_on:
