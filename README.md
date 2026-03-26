@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 
-A simple Full Python CLI Tic Tac Toe game with input validation, turn-based gameplay and win detection.
+A simple Full Python CLI Tic Tac Toe game with input validation, turn-based gameplay and win/draw detection.
 
 ### 🎮Features:
 
@@ -10,6 +10,8 @@ A simple Full Python CLI Tic Tac Toe game with input validation, turn-based game
 - Error handling and Input validation
 - Prevents selecting already taken positions
 - Detects all winning conditions (rows, columns, diagonals)
+- Detects draw scenarios when the board is full
+- Play Again option by restarting the game/round
 
 ### 📌Example Gameplay:
 

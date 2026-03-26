@@ -33,10 +33,22 @@ def positions(place):
     else:
         return positions_dict[place]
 
+def play_again():
+    global game_on, positions_dict
+    choice = str(input("\nPlay Again or Exit (y/n): ")).lower()
+    if choice in ["y", "yes"]:
+        game_on = True
+        positions_dict = {i: " " for i in positions_dict}
+    elif choice in ["n", "no"]:
+        game_on = False
+    else:
+        print("Invalid Enter 'y'/'yes' to play again or 'n'/'no' to exit")
+        return play_again()
+    return game_on
 
 # Winner Function
 def winner():
-    global game_on
+    global game_on, positions_dict
     for p_a, p_b, p_c in wins:
         if positions_dict[p_a] == "x" and positions_dict[p_b] == "x" and positions_dict[p_c] == "x":
             if player_one == "x":
@@ -44,20 +56,20 @@ def winner():
             elif player_two == "x":
                 current_player = "Player Two"
             print(f"{current_player} 'X' won the Game!")
-            game_on = False
-            return
-            # return False
+            restart = play_again()
+            return restart
         elif positions_dict[p_a] == "o" and positions_dict[p_b] == "o" and positions_dict[p_c] == "o":
             if player_one == "o":
                 current_player = "Player One"
             elif player_two == "o":
                 current_player = "Player Two"
             print(f"{current_player} 'O' won the Game!")
-            game_on = False
-            return
-            # return False
-        # return True
-
+            restart = play_again()
+            return restart
+    if " " not in positions_dict.values():
+        print("Game Ended in a Draw!")
+        restart = play_again()
+        return restart
 
 # Setting PLayer Choice (X or O)
 while True:
@@ -96,7 +108,9 @@ while game_on:
               f" {positions(4)} | {positions(5)} | {positions(6)} \n"
               "-----------\n"
               f" {positions(7)} | {positions(8)} | {positions(9)} \n")
-        winner()
+        restart = winner()
+        if restart:
+            continue
         if not game_on:
             break
     except ValueError:
@@ -120,7 +134,9 @@ while game_on:
                   f" {positions(4)} | {positions(5)} | {positions(6)} \n"
                   "-----------\n"
                   f" {positions(7)} | {positions(8)} | {positions(9)} \n")
-            winner()
+            restart = winner()
+            if restart:
+                continue
             if not game_on:
                 break
             break
